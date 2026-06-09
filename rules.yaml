@@ -1,0 +1,209 @@
+skip_list:
+  filenames:
+    - .DS_Store
+    - Thumbs.db
+    - desktop.ini
+    - .localized
+    - .gitkeep
+    - ".gitignore"
+    - ".gitmodules"
+  folders:
+    - __MACOSX
+    - .Spotlight-V100
+    - $RECYCLE.BIN
+    - System Volume Information
+    - .Trash
+    - node_modules
+    - .git
+    - __pycache__
+    - .venv
+    - venv
+    - dist
+    - build
+    - .next
+    - .nuxt
+
+filename_patterns:
+  financial:
+    taxes:
+      - "(?i)(tax|1040|w-?2|schedule.?[a-d]|irs|federal.?return|state.?return)"
+      - "(?i)(tax.?year|tax.?return|tax.?form)"
+    invoices:
+      - "(?i)(invoice|inv[-_]?\\d+|billing)"
+      - "(?i)(receipt|rcpt)"
+    pay_stubs:
+      - "(?i)(pay.?stub|paycheck|payroll|earnings.?statement)"
+      - "(?i)(paystub|w-?2)"
+    statements:
+      - "(?i)(statement|bank.?statement|account.?statement)"
+      - "(?i)(credit.?card|checking|savings)"
+  documents:
+    legal:
+      - "(?i)(contract|agreement|lease|nda|terms|legal)"
+      - "(?i)(deed|title|power.?of.?attorney)"
+    career:
+      - "(?i)(resume|curriculum.?vitae|cover.?letter)"
+      - "(?i)(job.?application|offer.?letter)"
+    medical:
+      - "(?i)(medical|prescription|diagnosis|lab.?result)"
+      - "(?i)(insurance|claim|explanation.?of.?benefits)"
+  photos:
+    screenshots:
+      - "(?i)(screenshot|screen.?cap|screen.?grab)"
+      - "(?i)^screenshot.?\\d{4}"
+  media:
+    movies:
+      - "(?i)\\b(19|20)\\d{2}\\b.*(1080p|720p|4k|bluray|blu-ray|dvdrip|webrip|hdtv)"
+    tv:
+      - "(?i)(s\\d{2}e\\d{2}|season.\\d+.episode.\\d+)"
+
+extension_map:
+  financial:
+    invoices: [".pdf", ".xlsx", ".xls"]
+  documents:
+    general: [".pdf", ".docx", ".doc", ".txt", ".rtf", ".odt"]
+    archives: [".zip", ".rar", ".7z", ".tar", ".gz", ".bz2"]
+  photos:
+    general: [".jpg", ".jpeg", ".heic", ".raw", ".cr2", ".nef", ".arw", ".dng"]
+    screenshots: [".png"]
+  media:
+    movies: [".mkv", ".mp4", ".avi", ".mov", ".wmv", ".m4v"]
+    music: [".mp3", ".flac", ".wav", ".m4a", ".aac", ".ogg", ".wma"]
+    clips: [".mp4", ".mov", ".avi"]
+  code:
+    scripts:
+      python: [".py"]
+      javascript: [".js", ".ts", ".jsx", ".tsx"]
+      shell: [".sh", ".bash", ".ps1", ".bat", ".cmd"]
+      misc: [".rb", ".go", ".rs", ".java", ".c", ".cpp", ".h"]
+  misc:
+    executables: [".exe", ".msi", ".dmg", ".pkg", ".deb", ".rpm", ".appx"]
+
+video_extensions:
+  - .mkv
+  - .mp4
+  - .avi
+  - .mov
+  - .wmv
+  - .m4v
+  - .flv
+  - .webm
+  - .ts
+  - .mts
+  - .m2ts
+
+audio_extensions:
+  - .mp3
+  - .flac
+  - .wav
+  - .m4a
+  - .aac
+  - .ogg
+  - .wma
+  - .opus
+  - .ape
+  - .alac
+
+image_extensions:
+  - .jpg
+  - .jpeg
+  - .png
+  - .gif
+  - .bmp
+  - .tiff
+  - .tif
+  - .heic
+  - .heif
+  - .raw
+  - .cr2
+  - .nef
+  - .arw
+  - .dng
+  - .webp
+  - .svg
+
+text_extraction_allowlist:
+  pdf: [".pdf"]
+  docx: [".docx", ".doc"]
+  xlsx: [".xlsx", ".xls"]
+  pptx: [".pptx"]
+  plain:
+    - .txt
+    - .md
+    - .csv
+    - .json
+    - .xml
+    - .log
+    - .ini
+    - .cfg
+    - .yaml
+    - .yml
+    - .toml
+
+project_root_markers:
+  - package.json
+  - requirements.txt
+  - setup.py
+  - setup.cfg
+  - pyproject.toml
+  - Cargo.toml
+  - go.mod
+  - pom.xml
+  - .git
+  - CMakeLists.txt
+
+exclude_from_projects:
+  - node_modules
+  - .git
+  - dist
+  - build
+  - __pycache__
+  - .venv
+  - venv
+
+camera_patterns:
+  - "(?i)^(img|dsc|dcim|photo|pic|p)[-_]?\\d+"
+  - "(?i)^\\d{8}[-_]\\d{6}"
+
+noise_tokens:
+  - copy
+  - untitled
+  - new
+  - document
+  - final
+  - v2
+  - v3
+  - v4
+  - v5
+  - draft
+  - temp
+  - tmp
+  - backup
+  - bak
+  - old
+  - latest
+  - update
+  - revised
+  - fixed
+
+resolution_tokens:
+  - 1080p
+  - 720p
+  - 4k
+  - 2160p
+  - 480p
+  - 360p
+  - 1440p
+  - HDR
+  - SDR
+  - BluRay
+  - BDRip
+  - DVDRip
+  - WEBRip
+  - HDTV
+
+near_dupe_exempt_categories:
+  - "financial/taxes"
+  - "financial/pay_stubs"
+  - "documents/legal"
+  - "photos/family"

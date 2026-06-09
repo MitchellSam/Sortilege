@@ -1,0 +1,36 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+*.env.local
+
+# Workspace state (runtime data, not source)
+C:/file-organizer-workspace/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Design prototypes (large standalone bundles)
+design/Sortilege (standalone).html
+design/.thumbnail/
+
+# uv
+uv.lock

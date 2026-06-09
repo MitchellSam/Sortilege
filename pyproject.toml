@@ -1,0 +1,21 @@
+[project]
+name = "sortilege"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = [
+    "chardet>=5.0",
+    "imagehash>=4.3",
+    "pillow>=10.0",
+    "pypdf>=3.0",
+    "python-docx>=1.0",
+    "openpyxl>=3.1",
+    "python-pptx>=0.6",
+    "pytesseract>=0.3",
+    "reverse_geocoder>=1.5",
+    "sentence-transformers>=2.2",
+    "anthropic>=0.40",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pyyaml>=6.0",
+    "LnkParse3>=1.4",
+]
