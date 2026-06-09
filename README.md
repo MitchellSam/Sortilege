@@ -4,7 +4,7 @@ AI-assisted file pipeline that scans, deduplicates, classifies, and proposes org
 
 ## How it works
 
-Files flow through a numbered pipeline. Each stage writes a JSON artifact to the workspace (`C:\file-organizer-workspace\`) that the next stage reads. The pipeline is resumable — rerun any stage with `--run-id` to pick up where you left off.
+Files flow through a numbered pipeline. Each stage writes a JSON artifact to the workspace (`C:\Sortilege-workspace\`) that the next stage reads. The pipeline is resumable — rerun any stage with `--run-id` to pick up where you left off.
 
 ```
 1_scan → 2_dedupe → 3_classify → 4_manifest → [review UI] → 5a_execute_copy → 5b_execute_delete
@@ -158,7 +158,7 @@ Both files are editable through the review UI.
 
 ## Workspace
 
-All runtime state lives in `C:\file-organizer-workspace\`:
+All runtime state lives in `C:\Sortilege-workspace\`:
 
 | File | Purpose |
 |------|---------|

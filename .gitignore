@@ -13,7 +13,7 @@ build/
 *.env.local
 
 # Workspace state (runtime data, not source)
-C:/file-organizer-workspace/
+C:/Sortilege-workspace/
 
 # Logs
 *.log

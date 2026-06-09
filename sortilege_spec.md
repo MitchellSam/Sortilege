@@ -13,7 +13,7 @@ An AI-assisted pipeline that scans specified source directories, deduplicates fi
 
 - **Initial sources:** `Desktop`, `Downloads`, `Documents` (~42k files, ~69GB)
 - **Output directory:** `E:\organized\`
-- **Workspace directory:** `C:\file-organizer-workspace\`
+- **Workspace directory:** `C:\Sortilege-workspace\`
 - **External drives:** deferred to later phase, added via UI when ready
 
 ---
@@ -21,7 +21,7 @@ An AI-assisted pipeline that scans specified source directories, deduplicates fi
 ## Project Structure
 
 ```
-file-organizer/
+Sortilege/
 ├── 0_index_destination.py  # Index E:\organized\ before every run after the first
 ├── 1_scan.py               # Walk source dirs, collect metadata, compute hashes
 ├── 2_dedupe.py             # Group by hash, flag exact and near-dupes
@@ -42,7 +42,7 @@ file-organizer/
 ## Workspace Layout
 
 ```
-C:\file-organizer-workspace\
+C:\Sortilege-workspace\
 ├── registry.db                          # SQLite persistent file registry (keyed by content hash)
 ├── checkpoint.json                      # Current run progress cursor + run UUID
 ├── taxonomy_registry.json               # Running taxonomy of all proposed folder paths
@@ -86,7 +86,7 @@ C:\file-organizer-workspace\
   - On resume: skip all files before last checkpoint index
 - **Persistent registry:** `registry.db` (SQLite) records every file ever processed by content hash — files already classified in previous runs skip the cascade entirely on subsequent runs
 - **Run identity:** each run gets a UUID and timestamp on start, written to `checkpoint.json`. Manifests named `manifest_<timestamp>_<uuid>.json`. Registry tracks which run ID processed each file
-- All working state lives in `C:\file-organizer-workspace\`
+- All working state lives in `C:\Sortilege-workspace\`
 
 ---
 
@@ -400,13 +400,13 @@ For files matching camera patterns (e.g. `IMG_3842.jpg`):
 - Runs only after user confirms `E:\organized\` looks correct
 - Deletes only files explicitly marked as delete candidates and approved in UI
 - Logs every deletion to `pipeline.log`
-- On successful completion: archives current run manifest and logs to `C:\file-organizer-workspace\archive\<run_id>\`, resets checkpoint. Registry and taxonomy registry preserved — cumulative across runs.
+- On successful completion: archives current run manifest and logs to `C:\Sortilege-workspace\archive\<run_id>\`, resets checkpoint. Registry and taxonomy registry preserved — cumulative across runs.
 
 ---
 
 ## Logging
 
-All logs written to `C:\file-organizer-workspace\logs\`
+All logs written to `C:\Sortilege-workspace\logs\`
 
 | File | Contents |
 |---|---|
@@ -428,7 +428,7 @@ All logs written to `C:\file-organizer-workspace\logs\`
     "C:\\Users\\Mitchell\\Documents"
   ],
   "output_drive": "E:\\organized",
-  "workspace_dir": "C:\\file-organizer-workspace",
+  "workspace_dir": "C:\\Sortilege-workspace",
   "github_username": "MitchellSam",
   "source_prestige_ranking": [
     "C:\\Users\\Mitchell\\Documents",
