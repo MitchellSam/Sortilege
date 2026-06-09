@@ -37,7 +37,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-FRONTEND_DIR = Path(__file__).parent / "frontend"
+FRONTEND_DIR = Path(__file__).parent / "dist"
 
 
 # ---------------------------------------------------------------------------

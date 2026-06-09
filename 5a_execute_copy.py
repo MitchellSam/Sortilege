@@ -1,7 +1,7 @@
 from __future__ import annotations
 #!/usr/bin/env python3
 """
-Stage 5a: Copy approved files to E:\\organized\\.
+Stage 5a: Copy approved files to output_drive.
 
 - Preflight: verify write permissions on output drive
 - Copy each approved file to its proposed destination

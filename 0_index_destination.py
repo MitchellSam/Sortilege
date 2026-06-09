@@ -1,7 +1,7 @@
 from __future__ import annotations
 #!/usr/bin/env python3
 """
-Stage 0: Index E:\\organized\\ before every run after the first.
+Stage 0: Index output_drive before every run after the first.
 
 - Walks output_drive recursively
 - Hashes every file, registers with destination_existing=True in registry.db

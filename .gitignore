@@ -8,12 +8,17 @@ dist/
 build/
 .eggs/
 
+# Node / frontend
+node_modules/
+ui/dist/
+ui/frontend/node_modules/
+
 # Environment
 .env
 *.env.local
 
-# Workspace state (runtime data, not source)
-C:/Sortilege-workspace/
+# Local config (copy config.example.json → config.json and fill in your paths)
+config.json
 
 # Logs
 *.log

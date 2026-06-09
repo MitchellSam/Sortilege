@@ -1,16 +1,16 @@
 {
   "source_directories": [
-    "C:\\Users\\msam4\\Desktop",
-    "C:\\Users\\msam4\\Downloads",
-    "C:\\Users\\msam4\\Documents"
+    "~/Desktop",
+    "~/Downloads",
+    "~/Documents"
   ],
-  "output_drive": "E:\\organized",
-  "workspace_dir": "C:\\Sortilege-workspace",
+  "output_drive": "~/Sortilege-output",
+  "workspace_dir": "~/Sortilege-workspace",
   "github_username": "MitchellSam",
   "source_prestige_ranking": [
-    "C:\\Users\\msam4\\Documents",
-    "C:\\Users\\msam4\\Desktop",
-    "C:\\Users\\msam4\\Downloads"
+    "~/Documents",
+    "~/Desktop",
+    "~/Downloads"
   ],
   "confidence_thresholds": {
     "tier2_min": 0.85,

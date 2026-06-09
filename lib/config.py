@@ -26,15 +26,15 @@ def save_config(data: dict) -> None:
 
 
 def get_workspace_dir() -> Path:
-    return Path(load_config()["workspace_dir"])
+    return Path(load_config()["workspace_dir"]).expanduser()
 
 
 def get_output_dir() -> Path:
-    return Path(load_config()["output_drive"])
+    return Path(load_config()["output_drive"]).expanduser()
 
 
 def get_source_dirs() -> list[Path]:
-    return [Path(d) for d in load_config()["source_directories"]]
+    return [Path(d).expanduser() for d in load_config()["source_directories"]]
 
 
 def get_github_username() -> str:

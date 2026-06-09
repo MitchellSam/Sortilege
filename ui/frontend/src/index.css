@@ -1,49 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* ============================================================
    Sortilege — Review UI
    Dark, dense, developer-tool aesthetic (VS Code / Linear)
    ============================================================ */
 
-:root {
-  --bg:            #0f1117;
-  --bg-elev:       #14161f;
-  --surface:       #1a1d27;
-  --surface-2:     #1f2330;
-  --surface-hover: #232734;
-  --border:        #2a2d3a;
-  --border-soft:   #22252f;
+@layer base {
+  :root {
+    /* ---- Sortilege design tokens (keep as-is) ---- */
+    --bg:            #0f1117;
+    --bg-elev:       #14161f;
+    --surface:       #1a1d27;
+    --surface-2:     #1f2330;
+    --surface-hover: #232734;
+    --border:        #2a2d3a;
+    --border-soft:   #22252f;
 
-  --accent:        #6366f1;
-  --accent-bright: #818cf8;
-  --accent-dim:    rgba(99, 102, 241, 0.14);
+    --accent:        #6366f1;
+    --accent-bright: #818cf8;
+    --accent-dim:    rgba(99, 102, 241, 0.14);
 
-  --success:       #22c55e;
-  --success-dim:   rgba(34, 197, 94, 0.13);
-  --danger:        #ef4444;
-  --danger-dim:    rgba(239, 68, 68, 0.11);
-  --warning:       #f59e0b;
-  --warning-dim:   rgba(245, 158, 11, 0.11);
+    --success:       #22c55e;
+    --success-dim:   rgba(34, 197, 94, 0.13);
+    --danger:        #ef4444;
+    --danger-dim:    rgba(239, 68, 68, 0.11);
+    --warning:       #f59e0b;
+    --warning-dim:   rgba(245, 158, 11, 0.11);
 
-  --text:          #e2e8f0;
-  --text-2:        #aab2c0;
-  --muted:         #64748b;
-  --muted-2:       #4a5365;
+    --text:          #e2e8f0;
+    --text-2:        #aab2c0;
+    --muted:         #64748b;
+    --muted-2:       #4a5365;
 
-  /* category hues */
-  --cat-financial: #2dd4bf;
-  --cat-documents: #60a5fa;
-  --cat-photos:    #a78bfa;
-  --cat-media:     #f472b6;
-  --cat-code:      #38bdf8;
-  --cat-misc:      #94a3b8;
+    /* category hues */
+    --cat-financial: #2dd4bf;
+    --cat-documents: #60a5fa;
+    --cat-photos:    #a78bfa;
+    --cat-media:     #f472b6;
+    --cat-code:      #38bdf8;
+    --cat-misc:      #94a3b8;
 
-  --mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", "Fira Code", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
 
-  --radius:   6px;
-  --radius-sm: 4px;
-  --row-h:    34px;
-  --sidebar-w: 248px;
-  --detail-w:  384px;
+    --radius:    6px;
+    --radius-sm: 4px;
+    --row-h:     34px;
+    --sidebar-w: 248px;
+    --detail-w:  384px;
+
+    /* ---- shadcn/ui required HSL vars (mapped to same palette) ---- */
+    --background:          222 25% 8%;
+    --foreground:          214 32% 91%;
+    --card:                225 22% 10%;
+    --card-foreground:     214 32% 91%;
+    --popover:             225 22% 10%;
+    --popover-foreground:  214 32% 91%;
+    --primary:             239 84% 67%;
+    --primary-foreground:  0 0% 100%;
+    --secondary:           225 18% 15%;
+    --secondary-foreground: 214 20% 70%;
+    --muted-hsl:           225 18% 15%;
+    --muted-foreground:    215 16% 47%;
+    --accent-hsl:          225 18% 15%;
+    --accent-foreground:   214 32% 91%;
+    --destructive:         0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --input:               226 18% 20%;
+    --ring:                239 84% 67%;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -279,21 +308,6 @@ input { font-family: inherit; }
   font-size: 11px;
   outline: none;
 }
-
-/* checkbox */
-.cbx {
-  width: 15px; height: 15px;
-  border-radius: 4px;
-  border: 1.5px solid var(--muted-2);
-  background: var(--surface);
-  display: grid; place-items: center;
-  flex-shrink: 0;
-  transition: all 0.1s;
-  color: transparent;
-}
-.cbx:hover { border-color: var(--muted); }
-.cbx.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-.cbx.indet { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* ============================================================
    Toolbar
@@ -669,7 +683,7 @@ input { font-family: inherit; }
 .dt-undo { background: none; border: none; color: var(--accent-bright); text-decoration: underline; font-size: 12.5px; }
 
 /* ============================================================
-   Modal
+   Modal / Dialog
    ============================================================ */
 .scrim {
   position: fixed; inset: 0; z-index: 100;
@@ -718,20 +732,6 @@ input { font-family: inherit; }
 .modal-confirm { background: var(--danger); color: #fff; }
 .modal-confirm:hover { background: #f25656; box-shadow: 0 3px 16px rgba(239,68,68,0.4); }
 
-/* toast */
-.toast-wrap { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 8px; align-items: center; }
-.toast {
-  display: flex; align-items: center; gap: 9px;
-  background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 9px 14px;
-  font-size: 12.5px; color: var(--text);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  animation: toastin 0.2s ease;
-}
-@keyframes toastin { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-.toast.ok .ti { color: var(--success); }
-.toast.no .ti { color: var(--danger); }
-
 /* misc */
 .kbd-hint { font-family: var(--mono); font-size: 10px; color: var(--muted-2); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; }
 
@@ -753,3 +753,44 @@ input { font-family: inherit; }
 /* cost meter */
 .cost-bar { height: 5px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
 .cost-bar > div { height: 100%; background: linear-gradient(90deg, var(--success), var(--warning)); border-radius: 3px; }
+
+/* ============================================================
+   shadcn/ui overrides — make Radix components match the theme
+   ============================================================ */
+
+/* Select (used for RunSelect + filter dropdowns) */
+[data-radix-select-content] {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5) !important;
+}
+[data-radix-select-item] {
+  color: var(--text-2) !important;
+  font-size: 12.5px !important;
+  border-radius: var(--radius-sm) !important;
+}
+[data-radix-select-item][data-highlighted] {
+  background: var(--surface-hover) !important;
+  color: var(--text) !important;
+}
+[data-radix-select-item][data-state='checked'] {
+  color: var(--accent-bright) !important;
+}
+
+/* AlertDialog */
+[data-radix-alert-dialog-overlay] {
+  background: rgba(8,9,13,0.66) !important;
+  backdrop-filter: blur(2px) !important;
+}
+[data-radix-alert-dialog-content] {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6) !important;
+}
+
+/* Collapsible */
+[data-radix-collapsible-content] {
+  animation: secopen 0.14s ease;
+}

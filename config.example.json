@@ -1,0 +1,29 @@
+{
+  "source_directories": [
+    "~/Desktop",
+    "~/Downloads",
+    "~/Documents"
+  ],
+  "output_drive": "~/Sortilege-output",
+  "workspace_dir": "~/Sortilege-workspace",
+  "github_username": "your-github-username",
+  "source_prestige_ranking": [
+    "~/Documents",
+    "~/Desktop",
+    "~/Downloads"
+  ],
+  "confidence_thresholds": {
+    "tier2_min": 0.85,
+    "tier3_min": 0.80,
+    "tier4_min": 0.70
+  },
+  "new_branch_thresholds": {
+    "pending_review": 1,
+    "requires_approval": 3,
+    "auto_create": 10
+  },
+  "api_cost_ceiling_usd": 10.00,
+  "checkpoint_batch_size": 100,
+  "near_dupe_similarity_threshold": 0.75,
+  "min_size_for_api_bytes": 1024
+}

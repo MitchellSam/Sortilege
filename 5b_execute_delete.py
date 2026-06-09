@@ -4,7 +4,7 @@ from __future__ import annotations
 Stage 5b: Delete confirmed delete candidates.
 
 SEPARATE explicit script — never runs automatically.
-Run only after verifying E:\\organized\\ looks correct.
+Run only after verifying output_drive looks correct.
 
 After successful completion: archives manifest + logs → archive/<run_id>/
 Resets checkpoint. Registry and taxonomy_registry preserved.
